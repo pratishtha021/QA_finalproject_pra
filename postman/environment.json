@@ -3,8 +3,8 @@
 	"name": "ReqRes",
 	"values": [
 		{
-			"key": "https://reqres.in",
-			"value": "",
+			"key": "baseUrl",
+            "value": "https://reqres.in", 
 			"type": "default",
 			"enabled": true
 		},
