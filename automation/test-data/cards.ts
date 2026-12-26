@@ -1,0 +1,2 @@
+export const validCard = { name: 'Test User', number: '4111111111111111', cvc: '123', month: '12', year: '2030' };
+export const invalidCard = { name: 'Test User', number: 'abccc', cvc: 'abc', month: '11', year: '2016' };
