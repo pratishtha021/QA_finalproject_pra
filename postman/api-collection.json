@@ -8,611 +8,675 @@
   },
   "item": [
     {
-      "name": "Get all products",
-      "event": [
+      "name": "Positive",
+      "item": [
         {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Status code is 200\", function () {",
-              "    pm.response.to.have.status(200);",
-              "});",
-              "",
-              "pm.test(\"Response has a data list\", function () {",
-              "    pm.expect(pm.response.json().data).to.be.an(\"array\");",
-              "});",
-              "",
-              "pm.test(\"Response is JSON\", function () {",
-              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
-              "});",
-              "",
-              "pm.test(\"Response time is below 2000 ms\", function () {",
-              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
-              "});"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "x-api-key",
-            "value": "{{apiKey}}"
-          },
-          {
-            "key": "X-Reqres-Env",
-            "value": "prod"
-          }
-        ],
-        "url": {
-          "raw": "{{baseUrl}}/api/collections/products/records",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "api",
-            "collections",
-            "products",
-            "records"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "create product",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Status code is 201\", function () {",
-              "    pm.response.to.have.status(201);",
-              "});",
-              "",
-              "pm.test(\"Product name is saved\", function () {",
-              "    pm.expect(pm.response.json().data.data.name).to.eql(\"Blue Top\");",
-              "});",
-              "",
-              "pm.test(\"Price is a number\", function () {",
-              "    pm.expect(pm.response.json().data.data.price).to.be.a(\"number\");",
-              "});",
-              "",
-              "pm.collectionVariables.set(\"recordId\", pm.response.json().data.id);"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "x-api-key",
-            "value": "{{apiKey}}"
-          },
-          {
-            "key": "X-Reqres-Env",
-            "value": "prod"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"data\": {\n    \"name\": \"Blue Top\",\n    \"price\": 500,\n    \"category\": \"Clothing\",\n    \"in_stock\": true\n  }\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          "name": "Get all products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has a data list\", function () {",
+                  "    pm.expect(pm.response.json().data).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "pm.test(\"Response is JSON\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "",
+                  "pm.test(\"Response time is below 2000 ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "pm.test(\"Request has environment header\", function () {",
+                  "    pm.expect(pm.request.headers.get(\"X-Reqres-Env\")).to.eql(\"prod\");",
+                  "});"
+                ]
+              }
             }
-          }
-        },
-        "url": {
-          "raw": "{{baseUrl}}/api/collections/products/records",
-          "host": [
-            "{{baseUrl}}"
           ],
-          "path": [
-            "api",
-            "collections",
-            "products",
-            "records"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Get one product",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Status code is 200\", function () {",
-              "    pm.response.to.have.status(200);",
-              "});",
-              "",
-              "pm.test(\"Correct product is returned\", function () {",
-              "    pm.expect(pm.response.json().data.id).to.eql(pm.collectionVariables.get(\"recordId\"));",
-              "});",
-              "",
-              "pm.test(\"Name is Blue Top\", function () {",
-              "    pm.expect(pm.response.json().data.data.name).to.eql(\"Blue Top\");",
-              "});"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "x-api-key",
-            "value": "{{apiKey}}"
-          },
-          {
-            "key": "X-Reqres-Env",
-            "value": "prod"
-          }
-        ],
-        "url": {
-          "raw": "{{baseUrl}}/api/collections/products/records/{{recordId}}",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "api",
-            "collections",
-            "products",
-            "records",
-            "{{recordId}}"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Update price",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Status code is 200\", function () {",
-              "    pm.response.to.have.status(200);",
-              "});",
-              "",
-              "pm.test(\"Price is updated to 450\", function () {",
-              "    pm.expect(pm.response.json().data.data.price).to.eql(450);",
-              "});",
-              "",
-              "pm.test(\"Name is not changed\", function () {",
-              "    pm.expect(pm.response.json().data.data.name).to.eql(\"Blue Top\");",
-              "});"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "PATCH",
-        "header": [
-          {
-            "key": "x-api-key",
-            "value": "{{apiKey}}"
-          },
-          {
-            "key": "X-Reqres-Env",
-            "value": "prod"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"data\": {\n    \"price\": 450\n  }\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "X-Reqres-Env",
+                "value": "prod"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/collections/products/records",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "collections",
+                "products",
+                "records"
+              ]
             }
-          }
-        },
-        "url": {
-          "raw": "{{baseUrl}}/api/collections/products/records/{{recordId}}",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "api",
-            "collections",
-            "products",
-            "records",
-            "{{recordId}}"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Replace product",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Status code is 200\", function () {",
-              "    pm.response.to.have.status(200);",
-              "});",
-              "",
-              "pm.test(\"Name is replaced\", function () {",
-              "    pm.expect(pm.response.json().data.data.name).to.eql(\"Blue Top New\");",
-              "});",
-              "",
-              "pm.test(\"Price is 600\", function () {",
-              "    pm.expect(pm.response.json().data.data.price).to.eql(600);",
-              "});",
-              "",
-              "pm.test(\"Stock is false\", function () {",
-              "    pm.expect(pm.response.json().data.data.in_stock).to.eql(false);",
-              "});"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "PUT",
-        "header": [
-          {
-            "key": "x-api-key",
-            "value": "{{apiKey}}"
           },
-          {
-            "key": "X-Reqres-Env",
-            "value": "prod"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"data\": {\n    \"name\": \"Blue Top New\",\n    \"price\": 600,\n    \"category\": \"Clothing\",\n    \"in_stock\": false\n  }\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          "response": []
+        },
+        {
+          "name": "create product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test(\"Product name is saved\", function () {",
+                  "    pm.expect(pm.response.json().data.data.name).to.eql(\"Blue Top\");",
+                  "});",
+                  "",
+                  "pm.test(\"Price is a number\", function () {",
+                  "    pm.expect(pm.response.json().data.data.price).to.be.a(\"number\");",
+                  "});",
+                  "",
+                  "pm.collectionVariables.set(\"recordId\", pm.response.json().data.id);"
+                ]
+              }
             }
-          }
-        },
-        "url": {
-          "raw": "{{baseUrl}}/api/collections/products/records/{{recordId}}",
-          "host": [
-            "{{baseUrl}}"
           ],
-          "path": [
-            "api",
-            "collections",
-            "products",
-            "records",
-            "{{recordId}}"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Delete product",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Product is deleted\", function () {",
-              "    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
-              "});"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "DELETE",
-        "header": [
-          {
-            "key": "x-api-key",
-            "value": "{{apiKey}}"
-          },
-          {
-            "key": "X-Reqres-Env",
-            "value": "prod"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"data\": {\n    \"name\": \"Blue Top New\",\n    \"price\": 600,\n    \"category\": \"Clothing\",\n    \"in_stock\": false\n  }\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "X-Reqres-Env",
+                "value": "prod"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"name\": \"Blue Top\",\n    \"price\": 500,\n    \"category\": \"Clothing\",\n    \"in_stock\": true\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/collections/products/records",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "collections",
+                "products",
+                "records"
+              ]
             }
-          }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "{{baseUrl}}/api/collections/products/records/{{recordId}}",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "api",
-            "collections",
-            "products",
-            "records",
-            "{{recordId}}"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Get deleted product",
-      "event": [
         {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Deleted product is not found\", function () {",
-              "    pm.response.to.have.status(404);",
-              "});"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "x-api-key",
-            "value": "{{apiKey}}"
-          },
-          {
-            "key": "X-Reqres-Env",
-            "value": "prod"
-          }
-        ],
-        "url": {
-          "raw": "{{baseUrl}}/api/collections/products/records/{{recordId}}",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "api",
-            "collections",
-            "products",
-            "records",
-            "{{recordId}}"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Wrong API key",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Wrong key is rejected\", function () {",
-              "    pm.expect(pm.response.code).to.be.oneOf([401, 403]);",
-              "});"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "x-api-key",
-            "value": "wrong_key_123"
-          },
-          {
-            "key": "X-Reqres-Env",
-            "value": "prod"
-          }
-        ],
-        "url": {
-          "raw": "{{baseUrl}}/api/collections/products/records",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "api",
-            "collections",
-            "products",
-            "records"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Missing API key",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Wrong key is rejected\", function () {",
-              "    pm.expect(pm.response.code).to.be.oneOf([401, 403]);",
-              "});"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "x-api-key",
-            "value": "wrong_key_123",
-            "disabled": true
-          },
-          {
-            "key": "X-Reqres-Env",
-            "value": "prod"
-          }
-        ],
-        "url": {
-          "raw": "{{baseUrl}}/api/collections/products/records",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "api",
-            "collections",
-            "products",
-            "records"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Invalid product ID",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Unknown product is not found\", function () {",
-              "    pm.response.to.have.status(404);",
-              "});"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "x-api-key",
-            "value": "{{apiKey}}"
-          },
-          {
-            "key": "X-Reqres-Env",
-            "value": "prod"
-          }
-        ],
-        "url": {
-          "raw": "{{baseUrl}}/api/collections/products/records/00000000-0000-0000-0000-000000000000",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "api",
-            "collections",
-            "products",
-            "records",
-            "00000000-0000-0000-0000-000000000000"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Missing env header",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Request without environment is rejected\", function () {",
-              "    pm.response.to.have.status(400);",
-              "});"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "x-api-key",
-            "value": "{{apiKey}}"
-          },
-          {
-            "key": "X-Reqres-Env",
-            "value": "prod",
-            "disabled": true
-          }
-        ],
-        "url": {
-          "raw": "{{baseUrl}}/api/collections/products/records",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "api",
-            "collections",
-            "products",
-            "records"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Create with empty data",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Empty product is rejected\", function () {",
-              "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
-              "});"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "x-api-key",
-            "value": "{{apiKey}}"
-          },
-          {
-            "key": "X-Reqres-Env",
-            "value": "prod"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"data\": {}\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          "name": "Get one product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Correct product is returned\", function () {",
+                  "    pm.expect(pm.response.json().data.id).to.eql(pm.collectionVariables.get(\"recordId\"));",
+                  "});",
+                  "",
+                  "pm.test(\"Name is Blue Top\", function () {",
+                  "    pm.expect(pm.response.json().data.data.name).to.eql(\"Blue Top\");",
+                  "});"
+                ]
+              }
             }
-          }
-        },
-        "url": {
-          "raw": "{{baseUrl}}/api/collections/products/records",
-          "host": [
-            "{{baseUrl}}"
           ],
-          "path": [
-            "api",
-            "collections",
-            "products",
-            "records"
-          ]
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "X-Reqres-Env",
+                "value": "prod"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/collections/products/records/{{recordId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "collections",
+                "products",
+                "records",
+                "{{recordId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update price",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Price is updated to 450\", function () {",
+                  "    pm.expect(pm.response.json().data.data.price).to.eql(450);",
+                  "});",
+                  "",
+                  "pm.test(\"Name is not changed\", function () {",
+                  "    pm.expect(pm.response.json().data.data.name).to.eql(\"Blue Top\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "X-Reqres-Env",
+                "value": "prod"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"price\": 450\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/collections/products/records/{{recordId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "collections",
+                "products",
+                "records",
+                "{{recordId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Replace product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Name is replaced\", function () {",
+                  "    pm.expect(pm.response.json().data.data.name).to.eql(\"Blue Top New\");",
+                  "});",
+                  "",
+                  "pm.test(\"Price is 600\", function () {",
+                  "    pm.expect(pm.response.json().data.data.price).to.eql(600);",
+                  "});",
+                  "",
+                  "pm.test(\"Stock is false\", function () {",
+                  "    pm.expect(pm.response.json().data.data.in_stock).to.eql(false);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "X-Reqres-Env",
+                "value": "prod"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"name\": \"Blue Top New\",\n    \"price\": 600,\n    \"category\": \"Clothing\",\n    \"in_stock\": false\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/collections/products/records/{{recordId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "collections",
+                "products",
+                "records",
+                "{{recordId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Product is deleted\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "X-Reqres-Env",
+                "value": "prod"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"name\": \"Blue Top New\",\n    \"price\": 600,\n    \"category\": \"Clothing\",\n    \"in_stock\": false\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/collections/products/records/{{recordId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "collections",
+                "products",
+                "records",
+                "{{recordId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get deleted product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Deleted product is not found\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "X-Reqres-Env",
+                "value": "prod"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/collections/products/records/{{recordId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "collections",
+                "products",
+                "records",
+                "{{recordId}}"
+              ]
+            }
+          },
+          "response": []
         }
-      },
-      "response": []
+      ]
+    },
+    {
+      "name": "Negative",
+      "item": [
+        {
+          "name": "Missing env header",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request without environment is rejected\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "X-Reqres-Env",
+                "value": "prod",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/collections/products/records",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "collections",
+                "products",
+                "records"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Wrong API key",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Wrong key is rejected\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([401, 403]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "wrong_key_123"
+              },
+              {
+                "key": "X-Reqres-Env",
+                "value": "prod"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/collections/products/records",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "collections",
+                "products",
+                "records"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Missing API key",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Wrong key is rejected\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([401, 403]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "wrong_key_123",
+                "disabled": true
+              },
+              {
+                "key": "X-Reqres-Env",
+                "value": "prod"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/collections/products/records",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "collections",
+                "products",
+                "records"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid product ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Unknown product is not found\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "X-Reqres-Env",
+                "value": "prod"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/collections/products/records/00000000-0000-0000-0000-000000000000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "collections",
+                "products",
+                "records",
+                "00000000-0000-0000-0000-000000000000"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Public key cannot create",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Public key cannot create a product\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([401, 403]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{publicKey}}"
+              },
+              {
+                "key": "X-Reqres-Env",
+                "value": "prod"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"name\": \"Blue Top\",\n    \"price\": 500,\n    \"category\": \"Clothing\",\n    \"in_stock\": true\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/collections/products/records",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "collections",
+                "products",
+                "records"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create with empty data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Empty product is rejected\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "X-Reqres-Env",
+                "value": "prod"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/collections/products/records",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "collections",
+                "products",
+                "records"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
     }
   ],
   "variable": [
