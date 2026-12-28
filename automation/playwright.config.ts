@@ -2,6 +2,8 @@ import { defineConfig, devices } from '@playwright/test';
 
 process.loadEnvFile(__dirname + '/.env');
 
+const browserTests = ['**/ui-tests/*.spec.ts', '**/hybrid-tests/*.spec.ts'];
+
 export default defineConfig({
   testDir: '.',
   workers: 3,
@@ -14,8 +16,10 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+    // API tests need no browser, so they run only once.
+    { name: 'api', testMatch: '**/api-tests/*.spec.ts' },
+    { name: 'chromium', testMatch: browserTests, use: { ...devices['Desktop Chrome'] } },
+    { name: 'firefox', testMatch: browserTests, use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit', testMatch: browserTests, use: { ...devices['Desktop Safari'] } },
   ],
 });
