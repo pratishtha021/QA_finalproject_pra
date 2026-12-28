@@ -77,6 +77,21 @@ Run these inside `automation/`:
 
 The HTML report and traces can record typed passwords, so they are not uploaded.
 
+### Quick run
+
+API and hybrid tests:
+
+    cd ~/Desktop/QA_finalproject_pra/automation
+    npx playwright test api-tests hybrid-tests
+
+Cart tests with the browser window visible:
+
+    npx playwright test cart --project=chromium --headed
+
+Open the report of the last run (press Control + C to close it):
+
+    npx playwright show-report
+
 ## Postman
 
 Import `postman/api-collection.json` and `postman/environment.json`, then add your own ReqRes keys to `apiKey` and `publicKey` in Postman. Do not commit the keys.
@@ -89,20 +104,18 @@ Tested with Apache JMeter 5.6.3. Run from the project folder, with your ReqRes p
 
 Keep the load small. Do not run stress tests against the public service.
 
-### Open JMeter to show a demo
+### JMeter window
 
-In the Mac terminal, run these one line at a time:
+To open the test plan in the JMeter window, run these one line at a time:
 
     cd ~/Desktop/QA_finalproject_pra
     printf "Paste public key: "; read -s KEY; echo
     KEY="${KEY##* }"
     jmeter -t jmeter/performance-test.jmx -JapiKey="$KEY"
 
-1. When it asks, paste your ReqRes **public** key and press Enter. The key stays hidden while you paste.
-2. JMeter opens with the test plan. Click the green **Start** button.
-3. Wait about 1 minute, then open **Summary Report** and **View Results Tree**.
+Paste the ReqRes public key at the prompt and press Enter (it stays hidden). Click the green Start button, wait about one minute, then open Summary Report or View Results Tree.
 
-The key is not saved in the project. Do not show or screenshot the request headers, because they contain the key.
+The key is not saved in the project. The request headers in View Results Tree show it, so they should not be shared.
 
 ## Reports and documents
 
