@@ -1,0 +1,225 @@
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R /F3 4 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Times-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/BaseFont /Times-Roman /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+5 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/pratishtha021/QA_finalproject_pra)
+>> /Border [ 0 0 0 ] /Rect [ 201.1378 682.6398 417.5178 695.1398 ] /Subtype /Link /Type /Annot
+>>
+endobj
+6 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/pratishtha021/QA_finalproject_pra/blob/main/documentation/test-plan/TestPlan_pra.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 201.1378 616.6398 369.1778 629.1398 ] /Subtype /Link /Type /Annot
+>>
+endobj
+7 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/pratishtha021/QA_finalproject_pra/blob/main/documentation/test-scenarios/QA_finalproject_pra_Test_Scenarios.xlsx)
+>> /Border [ 0 0 0 ] /Rect [ 201.1378 598.1398 489.1478 610.6398 ] /Subtype /Link /Type /Annot
+>>
+endobj
+8 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/pratishtha021/QA_finalproject_pra/blob/main/documentation/test-cases/testcases_RTM.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 201.1378 579.6398 381.9478 592.1398 ] /Subtype /Link /Type /Annot
+>>
+endobj
+9 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/pratishtha021/QA_finalproject_pra/blob/main/documentation/test-cases/testcases_RTM.xlsx)
+>> /Border [ 0 0 0 ] /Rect [ 201.1378 561.1398 385.2878 573.6398 ] /Subtype /Link /Type /Annot
+>>
+endobj
+10 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/pratishtha021/QA_finalproject_pra/blob/main/documentation/execution-reports/QA_Test_Execution_Report.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 201.1378 513.6398 466.3778 526.1398 ] /Subtype /Link /Type /Annot
+>>
+endobj
+11 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/pratishtha021/QA_finalproject_pra/blob/main/documentation/bug-reports/Bug_Report_pra.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 201.1378 495.1398 394.7278 507.6398 ] /Subtype /Link /Type /Annot
+>>
+endobj
+12 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/pratishtha021/QA_finalproject_pra/tree/main/evidence/screenshots)
+>> /Border [ 0 0 0 ] /Rect [ 201.1378 476.6398 285.5578 489.1398 ] /Subtype /Link /Type /Annot
+>>
+endobj
+13 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/pratishtha021/QA_finalproject_pra/blob/main/postman/api-collection.json)
+>> /Border [ 0 0 0 ] /Rect [ 201.1378 429.1398 311.9678 441.6398 ] /Subtype /Link /Type /Annot
+>>
+endobj
+14 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/pratishtha021/QA_finalproject_pra/blob/main/documentation/execution-reports/API_Test_Report.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 201.1378 410.6398 422.4978 423.1398 ] /Subtype /Link /Type /Annot
+>>
+endobj
+15 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/pratishtha021/QA_finalproject_pra/tree/main/evidence/screenshots/postman)
+>> /Border [ 0 0 0 ] /Rect [ 201.1378 392.1398 322.2278 404.6398 ] /Subtype /Link /Type /Annot
+>>
+endobj
+16 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/pratishtha021/QA_finalproject_pra/blob/main/jmeter/performance-test.jmx)
+>> /Border [ 0 0 0 ] /Rect [ 201.1378 344.6398 315.2778 357.1398 ] /Subtype /Link /Type /Annot
+>>
+endobj
+17 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/pratishtha021/QA_finalproject_pra/blob/main/documentation/execution-reports/Performance_Test_Report.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 201.1378 326.1398 457.4778 338.6398 ] /Subtype /Link /Type /Annot
+>>
+endobj
+18 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/pratishtha021/QA_finalproject_pra/tree/main/evidence/reports)
+>> /Border [ 0 0 0 ] /Rect [ 201.1378 307.6398 267.2278 320.1398 ] /Subtype /Link /Type /Annot
+>>
+endobj
+19 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/pratishtha021/QA_finalproject_pra/blob/main/documentation/execution-reports/UI_Automation_Report.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 201.1378 260.1398 447.4978 272.6398 ] /Subtype /Link /Type /Annot
+>>
+endobj
+20 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/pratishtha021/QA_finalproject_pra/blob/main/documentation/execution-reports/API_Automation_Report.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 201.1378 241.6398 453.0578 254.1398 ] /Subtype /Link /Type /Annot
+>>
+endobj
+21 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/pratishtha021/QA_finalproject_pra/tree/main/automation/hybrid-tests)
+>> /Border [ 0 0 0 ] /Rect [ 201.1378 222.3898 296.1378 234.3898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+22 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/pratishtha021/QA_finalproject_pra/blob/main/evidence/screenshots/automation%20evidence/AUTO_005_api_hybrid.png)
+>> /Border [ 0 0 0 ] /Rect [ 201.1378 209.8898 487.7578 221.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+23 0 obj
+<<
+/Annots [ 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 
+  15 0 R 16 0 R 17 0 R 18 0 R 19 0 R 20 0 R 21 0 R 22 0 R ] /Contents 27 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 26 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+24 0 obj
+<<
+/PageMode /UseNone /Pages 26 0 R /Type /Catalog
+>>
+endobj
+25 0 obj
+<<
+/Author (Pratishtha Dhakal) /CreationDate (D:20261228124101+05'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261228124101+05'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (Final Project Submission) /Trapped /False
+>>
+endobj
+26 0 obj
+<<
+/Count 1 /Kids [ 23 0 R ] /Type /Pages
+>>
+endobj
+27 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1400
+>>
+stream
+Gb!TXa`?,q&;KY$MEWLg-'I2h\]M+H3"sPMTl6o.5nkk9__!,N>Al_pE"O+SPRLbkAM+:h!VP=ZYWjsY"=g@#pqL,8E92[lK)fWDh?,ND"5L(6EM`+:.T]dhfX<4jcH$#>OM4@;T1HE=PmaPLc4*%Ld/]TiQ'j_>D:u-f4eLNFi.d!=LKP8WM8s"lXTP#h1^[XsoC;*0T8ecN<LhtXi9nG[",9UA9O)9ac(![k1=C"E/9B;Q,L90I6#"ZOK97UPI>M[D=eqqH?=]Y_@*,\`#oWZ#"&_Sb/3[U;=%LOJb\4Rt3t0_&r%Ib*Fn/HDe!Q;[77hD!U9=M?kmm`D=d3bo?g+@3Hj7M:*[;Vk@N**CNd^2$7\d1H+*"u6`hItk^uUV'*_crg)seE"dm"QNf<_9CPeAJA^4#4eh,$N^%3"0c!0)fi.-f[N4E"X[+!2O:]%o)cTPOl$+XTi8TeYk)9LGPDr/%`*fbtVON`+#oj8aC^YJ#dLCK3m6V/2L#q/OArdA\$^HI10)ZnD+j+(9DR=[,U`,r>k0M+<.T8O-33X$u',KOA.J?@7oH'-<r'GDm(9@+ZeJq68p\[Buo//8AZh1&Lm8UHGEjb_MJ>2G1#ee2GdWfCE?]fBq"dgU.JNoiaO1lpre(aT&H<R/_PQ(0LFt92;N@3W43E%H_01Nk?nc+mVWoF]Y!.-$E@HF3>jYK:.cR`PkPm!u+4&2N3&(._0FLS!T*SDsf7Y6CuoZ,9]fqP[9#m/_Qtc?lL4hGtb8"-Mc%b+"orQT)2$JP5`,5"^3\UE]H>EUXd5PSiBk=@P-C",sZ]e8f_Qq`Q0r\FV1ocdKJXMQrc=d6(Y&kK#jG@0Z-*8Nunh?-\5p_R]MDImo<&K4;'=-ND\P(,i-/VgS'0tP/DrGE]S.VeA85D?qurFGf=!#gG7[\@DY([f#_60gG6GuGV@i%`OPsX[kRVD2^J#JdOp[1[uu%D+^qs?>5,?2#@/Y2KnRI?-5>=0r+d*#!&+hZUFo=C?p)%a]D?Zj(2J,I?WWtd"ZV0rOe9B/SpD=iQ&,kd"ik`KePbs%m:u`0;0UQ^T7aJZWp]%8)p`C0U7K7X_<O+Vqn6cM.8TVd=6mGo$XWN_P2&Q!J4#Bf?h:;s^,Q%X.:FKQoA4OV7J9#"U;Y(])<OYg]FQXDhZ(7[^UE\PdC^h-(*q0&'@"a:!K_C]9YYf!C\C<kK!.BhSud'/[DZh9e3kD/]A)IlcSMRf>j>9ggtf,nTq#6uL3NgiZF!&cc=m>dRPb`W/'-nk3h`&.mWhZ&n3d:sJ]d@WW/:fa`t.sfNf.ql(L5%Xg09<lYFqI/hmrcg<7P74R'$d'Enkt\FqM`7b.>'PPB<dj1tg=PSM@,n_M:!gWXl^&C*?77T\p/JrrEL:YY+~>endstream
+endobj
+xref
+0 28
+0000000000 65535 f 
+0000000061 00000 n 
+0000000112 00000 n 
+0000000219 00000 n 
+0000000327 00000 n 
+0000000436 00000 n 
+0000000640 00000 n 
+0000000895 00000 n 
+0000001178 00000 n 
+0000001435 00000 n 
+0000001693 00000 n 
+0000001969 00000 n 
+0000002229 00000 n 
+0000002465 00000 n 
+0000002708 00000 n 
+0000002975 00000 n 
+0000003219 00000 n 
+0000003462 00000 n 
+0000003737 00000 n 
+0000003969 00000 n 
+0000004241 00000 n 
+0000004514 00000 n 
+0000004753 00000 n 
+0000005035 00000 n 
+0000005377 00000 n 
+0000005447 00000 n 
+0000005743 00000 n 
+0000005804 00000 n 
+trailer
+<<
+/ID 
+[<b84edd6ede4d0b639a1f290d1dfb9cbd><b84edd6ede4d0b639a1f290d1dfb9cbd>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 25 0 R
+/Root 24 0 R
+/Size 28
+>>
+startxref
+7296
+%%EOF
